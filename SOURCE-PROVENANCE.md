@@ -27,6 +27,8 @@ Workflow run: <run URL>
    created from that tag.
 5. The workflow run checked out the exact source tag and verified that
    `HEAD` equalled the tag's commit.
+6. GitHub's native asset digest for `era-launcher.exe` equals the digest in the
+   release body and the sidecar.
 
 If any of these do not agree, do not trust the release.
 
@@ -35,9 +37,8 @@ If any of these do not agree, do not trust the release.
 - `Cargo.lock` is tracked in the source repository.
 - Builds and tests use `--locked`.
 - The Rust toolchain is pinned in the workflow.
-- Minisign 2.0.1 is pinned and its Windows archive is checked by SHA-256.
-- The Minisign private key is held offline. Only the signature is submitted to
-  the publishing workflow.
+- No signing credential is used.
+- The executable is verified against GitHub's SHA-256 asset digest.
 - No binary is rebuilt or replaced after publication.
 
 ## Transitional releases
@@ -48,11 +49,12 @@ same source provenance applies: the bridge must be built from an announced
 source tag, and its release notes must identify the new update source.
 
 A legacy binary's old update endpoint is not proof of provenance. Verify the
-new release against the authorized key and the recorded source commit.
+new release's SHA-256 against the recorded source commit and the official
+digest.
 
 ## Prohibited claims
 
 - "Built from master" is not provenance.
 - A matching version number alone is not provenance.
-- A checksum without a verified signature is not provenance.
+- A sidecar that does not match GitHub's asset digest is not provenance.
 - A mirror is not authoritative unless the project announces it.

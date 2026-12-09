@@ -17,8 +17,7 @@ mirror release announced for a legacy update endpoint.
 
 ## Source
 
-- Every release is built from an exact tag in
-  `Vaelmir/era-launcher`.
+- Every release is built from an exact tag in `Vaelmir/era-launcher`.
 - The release body records the source commit and workflow run.
 - Do not upload a binary built from an uncommitted tree or a different commit.
 
@@ -27,9 +26,9 @@ mirror release announced for a legacy update endpoint.
 - Asset names are fixed by `ASSET-FORMAT.md`.
 - Assets are immutable. Never replace, re-upload, or silently overwrite an
   existing asset.
-- Signing authority is separate from publishing authority. The Minisign
-  private key is held offline and never enters GitHub Actions, this repository,
-  or an agent environment.
+- The executable's SHA-256 must match GitHub's native asset digest.
+- The sidecar is for manual verification only; it is not the updater's trust
+  source.
 - If a release is defective, publish a higher version and mark the old release
   as superseded. Do not delete evidence.
 - `overwrite_files` must remain `false` in the publishing workflow.
@@ -40,12 +39,12 @@ mirror release announced for a legacy update endpoint.
 - Create a release only after the distribution tag exists deliberately.
 - The release must be newer than the current latest release.
 - Only authorized release owners may approve publication.
-- The public signing key must be authorized before the first production
-  release.
+- A release must not be published until its executable digest has been
+  independently checked.
 
 ## Latest release
 
-The updater reads GitHub's latest release redirect. Only the newest authorized
+The updater reads GitHub's latest release metadata. Only the newest authorized
 version may be marked latest. Publishing an older tag as latest is forbidden.
 
 ## Withdrawal
@@ -60,8 +59,8 @@ version may be marked latest. Publishing an older tag as latest is forbidden.
 
 This repository must never contain:
 
-- Minisign secret keys or passphrases.
+- Private signing keys or passphrases.
 - GitHub App private keys or installation tokens.
 - User data or access tokens.
 - Source archives used as a substitute for the source repository.
-- Placeholder public keys presented as production trust anchors.
+- A digest presented as official without GitHub release metadata to match it.

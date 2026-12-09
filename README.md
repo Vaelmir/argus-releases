@@ -10,33 +10,32 @@ assets. It does not contain source code, signing keys, or user data.
 
 ## Status
 
-**No production release is authorized yet.** The repository is being prepared
-for signed releases. Do not treat any file here as a production ARGUS build
-until a release is announced by the project.
+**No production release is authorized yet.** Do not treat any file here as a
+production ARGUS build until a release is announced by the project.
 
 ## Stable asset names
 
-Every authorized release uses exactly:
+Every authorized release uses:
 
 ```text
 era-launcher.exe
 era-launcher.sha256
-era-launcher.sha256.minisig
 ```
+
+`era-launcher.sha256` is a manual-verification sidecar. The updater uses
+GitHub's native SHA-256 digest for the executable asset.
 
 See:
 
 - [RELEASE-POLICY.md](RELEASE-POLICY.md)
 - [ASSET-FORMAT.md](ASSET-FORMAT.md)
-- [SIGNATURE-VERIFICATION.md](SIGNATURE-VERIFICATION.md)
+- [SHA256-VERIFICATION.md](SHA256-VERIFICATION.md)
 - [SOURCE-PROVENANCE.md](SOURCE-PROVENANCE.md)
 
 ## Verification
 
-Always verify the manifest signature and the executable hash before running a
-downloaded build. The production Minisign public key is not published here
-yet; it will be announced with the first authorized release and must match the
-key embedded in the ARGUS source at that tag.
+Always verify the executable's SHA-256 against GitHub's release asset digest
+and the published sidecar before running a downloaded build.
 
-Do not trust an `untrusted comment` line, a mirror, or a key pasted into an
-issue as the sole source of trust.
+Download only from `Vaelmir/argus-releases`. Do not trust a mirror, a fork, or a
+digest pasted into an issue as the sole source of trust.
