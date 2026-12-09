@@ -36,6 +36,8 @@ If any of these do not agree, do not trust the release.
 - Builds and tests use `--locked`.
 - The Rust toolchain is pinned in the workflow.
 - Minisign 2.0.1 is pinned and its Windows archive is checked by SHA-256.
+- The Minisign private key is held offline. Only the signature is submitted to
+  the publishing workflow.
 - No binary is rebuilt or replaced after publication.
 
 ## Transitional releases

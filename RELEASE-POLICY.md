@@ -27,6 +27,9 @@ mirror release announced for a legacy update endpoint.
 - Asset names are fixed by `ASSET-FORMAT.md`.
 - Assets are immutable. Never replace, re-upload, or silently overwrite an
   existing asset.
+- Signing authority is separate from publishing authority. The Minisign
+  private key is held offline and never enters GitHub Actions, this repository,
+  or an agent environment.
 - If a release is defective, publish a higher version and mark the old release
   as superseded. Do not delete evidence.
 - `overwrite_files` must remain `false` in the publishing workflow.
